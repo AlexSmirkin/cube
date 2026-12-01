@@ -14,4 +14,5 @@
     <string name="label_focused">Из сценария поверки</string>
     <string name="show_all_networks">Показать все Wi-Fi сети</string>
     <string name="hide_all_networks">Скрыть список сетей</string>
+    <string name="demo_data_notice">Список кубов — демонстрационный (серийники выдуманы). На объекте он приходит из учётной системы метролога.</string>
 </resources>

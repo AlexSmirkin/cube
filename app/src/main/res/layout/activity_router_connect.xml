@@ -86,6 +86,18 @@
         android:clipToPadding="false"
         android:paddingBottom="8dp" />
 
+    <!-- Явное предупреждение, что список кубов — демонстрационный.
+         Нужно, чтобы никто не принял выдуманные серийники за реальные данные заказчика. -->
+    <TextView
+        android:id="@+id/demoDataNotice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="8dp"
+        android:text="@string/demo_data_notice"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="@color/state_warning" />
+
     <TextView
         android:id="@+id/othersHeader"
         android:layout_width="match_parent"

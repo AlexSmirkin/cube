@@ -13,6 +13,19 @@ import com.metrolog.cube.data.MeterCubeRepositoryImpl
  */
 class CubeApp : Application() {
 
+    /**
+     * ТОЧКА ИНТЕГРАЦИИ: список кубов метролога.
+     *
+     * Сейчас здесь ДЕМО-ДАННЫЕ с выдуманными серийниками — они нужны только для показа экрана
+     * без учётной системы заказчика.
+     *
+     * При встраивании в основной проект эту строку нужно заменить на реальный источник, например:
+     *
+     *   val cubeRepository: MeterCubeRepository by lazy { RealMeterCubeRepository(cubeListApi) }
+     *
+     * После этого серийники приходят из данных метролога, и один и тот же APK работает
+     * на любом объекте — пересобирать его под каждый объект НЕ требуется.
+     */
     val cubeRepository: MeterCubeRepository by lazy { MeterCubeRepositoryImpl.demo() }
 
     override fun onCreate() {
