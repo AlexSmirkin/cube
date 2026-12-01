@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Подключение Куба</string>
+    <string name="main_subtitle">Три способа подключения к Кубу. Способы 1 и 2 уже работают в основном приложении; здесь добавлен третий — через роутер.</string>
+    <string name="mode1_title">Способ 1: телефон раздаёт сеть</string>
+    <string name="mode2_title">Способ 2: сеть раздаёт Куб</string>
+    <string name="mode3_title">Способ 3: Куб через роутер</string>
+    <string name="mode_stub_note">Этот способ уже реализован в основном приложении. В демонстрационном проекте он присутствует как отдельная реализация общего контракта — чтобы показать, что третий способ добавлен рядом и не ломает первые два.</string>
+
+    <string name="title_router_connect">Подключение через роутер</string>
+    <string name="status_searching">Ищем Кубы рядом…</string>
+    <string name="section_known">Кубы метролога</string>
+    <string name="section_others">Другие устройства в сети</string>
+    <string name="label_focused">Из сценария поверки</string>
+    <string name="show_all_networks">Показать все Wi-Fi сети</string>
+    <string name="hide_all_networks">Скрыть список сетей</string>
+</resources>

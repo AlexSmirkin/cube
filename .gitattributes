@@ -1,0 +1,12 @@
+# Нормализация переводов строк: в репозитории всегда LF.
+#
+# Зачем: проект собирается и на Windows, и на Linux/macOS. Без этого файла Git на Windows
+# конвертирует LF в CRLF при checkout, и получаются ложные диффы «изменён весь файл»
+# при работе в команде.
+* text=auto eol=lf
+
+# Gradle-обёртку не трогаем: gradlew должен остаться исполняемым, а .jar — бинарным.
+gradlew text eol=lf
+*.jar binary
+*.bat text eol=crlf
+*.keystore binary

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#1B4B8F</color>
+
+    <!-- Цветовые коды состояний пункта списка. Подобраны так, чтобы различаться и без цвета
+         (оттенок + текст подписи), потому что метролог работает на улице, часто на солнце. -->
+    <color name="state_unknown">#9E9E9E</color>
+    <color name="state_visible">#1E88E5</color>
+    <color name="state_busy">#FDD835</color>
+    <color name="state_ok">#2E7D32</color>
+    <color name="state_warning">#EF6C00</color>
+    <color name="state_error">#C62828</color>
+</resources>

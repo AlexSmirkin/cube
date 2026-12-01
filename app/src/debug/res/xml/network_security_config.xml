@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DEBUG-ONLY политика сетевой безопасности.
+
+  Разрешает открытый HTTP к любому адресу, потому что адрес Куба выдаётся DHCP объектового
+  роутера и заранее неизвестен (см. комментарий в main/res/xml/network_security_config.xml).
+
+  Этот файл попадает ТОЛЬКО в debug-сборку — release использует версию из main, где cleartext
+  запрещён. Так требование «работает на объекте» не превращается в «открытый HTTP разрешён
+  во всём приложении навсегда».
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

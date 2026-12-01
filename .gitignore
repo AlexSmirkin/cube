@@ -1,0 +1,20 @@
+# Gradle
+.gradle/
+build/
+.kotlin/
+
+# Локальные настройки: содержат путь к SDK конкретной машины
+local.properties
+
+# Android Studio / IntelliJ
+*.iml
+captures/
+.idea/*
+# Но настройку Gradle-обёртки держим в репозитории: без неё Android Studio берёт
+# свой встроенный Gradle и sync падает с «Unable to find method Settings_gradle.<init>».
+!.idea/gradle.xml
+
+# Прочее
+.DS_Store
+.externalNativeBuild/
+.cxx/

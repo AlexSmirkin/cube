@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- =======================================================================================
+         РАЗРЕШЕНИЯ. Полная матрица с обоснованием — в README.md и в permissions/Permissions.kt.
+         Ниже — минимум, который нужен способу 3, и пояснение, почему каждое объявлено именно так.
+
+         ВАЖНО: объявлено «с запасом» на все версии Android, а фактический запрос у пользователя
+         решается в рантайме (SDK_INT + targetSdkVersion). Объявление разрешения, которое на
+         данной версии ОС не существует, безопасно: система его игнорирует.
+         ======================================================================================= -->
+
+    <!-- Нужно для HTTP-запросов к Кубу. На Android <= 16 (API 36) это же разрешение даёт и доступ
+         к локальной сети. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- ОБЯЗАТЕЛЬНО для ConnectivityManager.requestNetwork() с WifiNetworkSpecifier.
+         Без него подключение падает с SecurityException:
+           "was not granted either of these permissions:
+            android.permission.CHANGE_NETWORK_STATE, android.permission.WRITE_SETTINGS"
+         Это разрешение из обычной группы (не runtime): пользователю диалог не показывается,
+         достаточно объявить в манифесте. Проверено на живом устройстве (Samsung, Android 12). -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+
+    <!-- ОБЯЗАТЕЛЬНО для WifiManager.createMulticastLock() — без него mDNS- и broadcast-анонсы
+         Куба не доходят до приложения, а вызов падает с SecurityException
+         (WifiServiceImpl.enforceMulticastChangePermission).
+         Это ключевое разрешение для обнаружения: именно им «включается приём» multicast.
+         Проверено на живом устройстве (Samsung, Android 12). -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <!-- Сканирование эфира (WifiManager.startScan / getScanResults) требует ACCESS_FINE_LOCATION
+         на ВСЕХ версиях, включая 13+, — это прямо написано в документации:
+         "Several Wi-Fi APIs require the ACCESS_FINE_LOCATION permission, even when your app targets
+          Android 13 or higher. Examples include: getScanResults(), startScan()".
+         Поэтому maxSdkVersion здесь НЕ ставится: экран обязан находить сети по SSID = серийник.
+         Следствие: без включённой геолокации скан вернёт пустой список — это обрабатывается
+         состоянием PrerequisitesMissing. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!-- Подключение к Wi-Fi и чтение SSID текущей сети. На Android 13+ (API 33+) приходит
+         на смену ACCESS_FINE_LOCATION для connect-API.
+         neverForLocation НЕ ставим сознательно: приложение показывает список сетей с их именами,
+         то есть косвенно раскрывает местоположение; ложное утверждение в манифесте — плохая
+         практика и риск при ревью. -->
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
+
+    <!-- Android 17 (API 37) закрывает доступ к локальной сети по умолчанию.
+         Объявлено всегда: на Android <= 16 разрешение не существует и игнорируется,
+         на 17+ с targetSdk >= 37 запрашивается в рантайме.
+         На 17+ с targetSdk <= 36 доступ к локальной сети выдаётся неявно вместе с INTERNET,
+         и запрашивать это разрешение в рантайме НЕЛЬЗЯ (документация прямо это запрещает). -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <!-- Список сетей виден только при включённом Wi-Fi; проверяем состояние и предлагаем включить. -->
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="true" />
+
+    <application
+        android:name=".CubeApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CubeConnect"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Экран способа 3. Способ 3 изолирован: активность знает только про свой ViewModel. -->
+        <activity
+            android:name=".ui.mode3.RouterConnectActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:parentActivityName=".ui.MainActivity" />
+    </application>
+
+</manifest>
